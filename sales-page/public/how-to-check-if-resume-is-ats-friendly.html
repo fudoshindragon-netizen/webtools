@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Check If Your Résumé Is ATS-Friendly (Free, In Your Browser) | MicroVenture Labs</title>
+    <meta name="description" content="See what an applicant tracking system can actually read in your résumé: text, headings, and what it misses. Free scan in your browser, no upload, no account." />
+    <meta name="author" content="MicroVenture Labs" />
+    <meta property="og:title" content="How to Check If Your Résumé Is ATS-Friendly (Free, In Your Browser)" />
+    <meta property="og:description" content="See what an applicant tracking system can actually read in your résumé: text, headings, and what it misses. Free scan in your browser, no upload, no account." />
+    <meta property="og:url" content="https://generationwealthforever.com/how-to-check-if-resume-is-ats-friendly" />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://generationwealthforever.com/how-to-check-if-resume-is-ats-friendly" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #0a0a12; --bg-card: #12121e; --bg-alt: #0e0e1a; --border: #1e1e32;
+        --text: #b8b8d0; --text-heading: #e8e8f0; --text-muted: #7c7c9a;
+        --accent: #ff6b9d; --accent-hover: #ff8ab0; --accent-glow: rgba(255,107,157,0.3);
+        --neon-blue: #6bc5ff; --neon-purple: #b06bff; --green: #4ade80;
+        --radius: 12px; --radius-sm: 8px;
+        --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font: 16px/1.6 var(--sans); color: var(--text); background: var(--bg);
+        -webkit-font-smoothing: antialiased; scroll-behavior: smooth;
+      }
+      body { min-height: 100vh; overflow-x: hidden; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { color: var(--accent-hover); }
+      .site-nav { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+      .site-brand { font-size: 18px; font-weight: 800; color: var(--text-heading) !important; text-decoration: none; letter-spacing: -0.3px; }
+      .site-brand:hover { color: var(--accent) !important; }
+      .site-nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+      .site-nav-link { padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text-muted) !important; border: 1px solid var(--border); text-decoration: none; transition: all 0.2s; }
+      .site-nav-link:hover { border-color: var(--accent); color: var(--text-heading) !important; }
+      .site-nav-link[aria-current="page"] { background: linear-gradient(135deg, var(--accent), var(--neon-purple)); color: #fff !important; border-color: transparent; }
+      .float-support { position: fixed; bottom: 24px; right: 24px; z-index: 998; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--neon-purple)); color: #fff !important; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(255,107,157,0.4); transition: all 0.3s; text-decoration: none !important; }
+      .float-support:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(255,107,157,0.6); }
+      .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: var(--radius-sm); font-size: 16px; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--neon-purple)); color: #fff !important; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none !important; }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+      .btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: var(--radius-sm); font-size: 16px; font-weight: 600; background: transparent; color: var(--text-heading) !important; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; text-decoration: none !important; }
+      .btn-secondary:hover { border-color: var(--accent); color: var(--accent) !important; }
+      .btn-large { font-size: 18px; padding: 16px 40px; }
+
+      .g-wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 72px; }
+      .g-eyebrow { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(107,197,255,0.12); color: var(--neon-blue); border: 1px solid rgba(107,197,255,0.35); margin-bottom: 16px; }
+      .g-title { font-size: 38px; line-height: 1.14; font-weight: 800; letter-spacing: -1px; color: var(--text-heading); margin-bottom: 14px; }
+      @media (max-width: 600px) { .g-title { font-size: 28px; } }
+      .g-standfirst { font-size: 18px; line-height: 1.65; color: var(--text); margin-bottom: 12px; }
+      .g-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+      .g-hero { padding: 44px 0 8px; }
+      .g-h2 { font-size: 24px; font-weight: 700; color: var(--text-heading); margin: 34px 0 12px; }
+      .g-h3 { font-size: 18px; font-weight: 700; color: var(--text-heading); margin: 24px 0 8px; }
+      .g-body p { margin-bottom: 16px; line-height: 1.75; }
+      .g-body ul, .g-body ol { margin: 0 0 18px 0; padding-left: 22px; }
+      .g-body li { margin-bottom: 9px; line-height: 1.65; }
+      .g-body li strong, .g-body p strong { color: var(--text-heading); }
+      .g-cite { color: var(--text-muted); font-size: 14px; }
+      .g-table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 15px; }
+      .g-table th, .g-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      .g-table th { color: var(--text-heading); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+      .g-callout { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.3); border-radius: var(--radius); padding: 20px 22px; margin: 0 0 22px; }
+      .g-callout p { margin-bottom: 12px; }
+      .g-callout p:last-child { margin-bottom: 0; }
+      .g-callout strong { color: #fbbf24; }
+      .g-free { background: linear-gradient(135deg, rgba(74,222,128,0.12), rgba(107,197,255,0.07)); border: 1px solid rgba(74,222,128,0.45); border-radius: var(--radius); padding: 30px; margin: 36px 0 0; }
+      .g-free-eyebrow { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.45); margin-bottom: 14px; }
+      .g-free-title { font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--text-heading); margin-bottom: 10px; }
+      .g-free p { font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+      .g-free-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: var(--radius-sm); font-size: 17px; font-weight: 800; background: var(--green); color: #06121a !important; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none !important; }
+      .g-free-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(74,222,128,0.35); }
+      .g-free-note { font-size: 13px; color: var(--text-muted); }
+      .g-paid { background: linear-gradient(135deg, rgba(255,107,157,0.10), rgba(107,197,255,0.08)); border: 1px solid rgba(255,107,157,0.35); border-radius: var(--radius); padding: 30px; margin: 20px 0 0; }
+      .g-paid h2 { font-size: 22px; color: var(--text-heading); margin-bottom: 8px; }
+      .g-paid p { font-size: 15px; line-height: 1.65; margin-bottom: 16px; }
+      .g-paid-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+      .g-more { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 24px; }
+      .g-more h2 { font-size: 18px; color: var(--text-heading); margin-bottom: 12px; }
+      .g-more ul { list-style: none; padding: 0; margin: 0; }
+      .g-more li { margin-bottom: 8px; line-height: 1.6; }
+      .g-disclaimer { border-top: 1px solid var(--border); margin-top: 32px; padding-top: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+      footer { border-top: 1px solid var(--border); padding: 32px 20px; }
+      .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-muted); flex-wrap: wrap; gap: 16px; }
+      .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+      .footer-links a { color: var(--text-muted); }
+      .footer-links a:hover { color: var(--text-heading); }
+      .footer-guides { max-width: 1200px; margin: 18px auto 0; font-size: 13px; color: var(--text-muted); display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+      .footer-guides strong { color: var(--text-heading); font-size: 13px; }
+      .footer-guides a { color: var(--text-muted); }
+      .footer-guides a:hover { color: var(--text-heading); }
+      .footer-legal { max-width: 1200px; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+      .footer-about { margin-bottom: 12px; line-height: 1.5; }
+      .footer-legal-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; }
+      .footer-legal-row a { color: var(--text-muted); }
+      .footer-legal-row a:hover { color: var(--text-heading); }
+      .footer-legal-row summary { cursor: pointer; color: var(--text-muted); list-style: none; }
+      .footer-legal-row summary::-webkit-details-marker { display: none; }
+      .footer-legal-row summary:hover { color: var(--text-heading); }
+      .footer-legal-row details p { margin-top: 8px; max-width: 460px; line-height: 1.5; color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <a href="https://www.buymeacoffee.com/microventurelabs" target="_blank" rel="noopener" class="float-support" aria-label="Support us on Buy Me a Coffee">☕</a>
+
+    <nav class="site-nav">
+      <a href="/" class="site-brand">🚀 MicroVenture Labs</a>
+      <div class="site-nav-links">
+        <a href="/" class="site-nav-link">📚 Study Hub</a>
+        <a href="/focus-flow" class="site-nav-link">🧭 Focus &amp; Flow</a>
+        <a href="/nobody-runs" class="site-nav-link">🛡️ NOBODY RUNS</a>
+      </div>
+    </nav>
+
+    <div class="g-wrap">
+      <header class="g-hero">
+        <span class="g-eyebrow">💻 Guide · Résumé scan</span>
+        <h1 class="g-title">How to check if your résumé is ATS-friendly (free, in your browser)</h1>
+        <p class="g-standfirst">"ATS-friendly" means a parser can extract your text and recognise your headings. It is not a score. You can do a five-minute check yourself, then run a free scan in your browser. Nothing is uploaded, and there is no account.</p>
+        <p class="g-meta">Version 1.0 · Written 2026-11-30 · A reading tool, not a career service. No score, no interview promises.</p>
+      </header>
+
+      <article class="g-body">
+        <p>Before a person sees your résumé, software often has to read the file. The useful question is not "will I get the job?" It is "can a parser actually see the text I wrote, in an order that still makes sense?" That is a check you can do yourself, and then confirm with a free scan.</p>
+
+        <h2 class="g-h2">What "ATS-friendly" really means</h2>
+        <p>An applicant tracking system has to pull text out of your file and file that text under headings it recognises. "ATS-friendly," on this page, means those two things worked. That is all.</p>
+        <p>It is not a magic score. No number on a page can tell you how one employer's software will treat your file, and a score would be made up. <a href="https://plain-resume-check.vercel.app" target="_blank" rel="noopener">Plain Resume Check</a> does not give one.</p>
+
+        <h2 class="g-h2">The 5-minute self-check you can do without any tool</h2>
+
+        <h3 class="g-h3">Copy-paste test</h3>
+        <p>Open the PDF, select all, and paste it into a plain-text editor. Read the result. Is your name at the top? Are the jobs in the order you wrote them? Do headings still sit above the text they belong to, or has a two-column layout poured the left column and the right column into a jumble? If the paste is a mess, a parser is likely to see a mess too.</p>
+
+        <h3 class="g-h3">Scanned PDF with no text layer</h3>
+        <p>If you scan a printed résumé to PDF, the file may be only an image. There is no text for a parser to extract. Paste-into-a-text-editor will come out empty, or as garbage. A checker should say so, not guess at the words in the picture. Plain Resume Check reports a scanned PDF with no text layer as exactly that.</p>
+
+        <h3 class="g-h3">Headings a parser expects vs creative headings</h3>
+        <p>Parsers look for ordinary section names: Experience, Education, Skills, and the like. A heading like "Where I've been" or "What I bring" may look better on paper and still fail to register as a section. You can keep your own wording in the bullets. The heading is the part a parser uses to file the text.</p>
+
+        <h3 class="g-h3">Tables, columns, text boxes, headers and footers</h3>
+        <p>These layouts <em>may</em> hurt a parser. A two-column skill list, a table of jobs, a text box with your contact details, or your email only in a header or footer, can be read in the wrong order or missed. That is a "may," not a rule. Some files survive it. Some do not.</p>
+        <p>In a PDF, a checker often cannot even detect tables or text boxes, because the text layer does not say they were there. Plain Resume Check says "not detectable" in that case rather than guessing.</p>
+
+        <h2 class="g-h2" id="free-scan">Run the free scan</h2>
+        <p>The free scan is <strong>Plain Resume Check</strong>. Drop in a PDF or DOCX. The file is read in your browser tab. Nothing is uploaded, nothing leaves the tab, and there is no account. Close the tab and nothing is kept. After the page has loaded, the read itself happens in the tab.</p>
+        <p>You get the plain findings: text the parser could read, headings it recognised, and what it could not see at all.</p>
+
+        <div class="g-free">
+        <span class="g-free-eyebrow">🎁 Free — no email, no signup, no upload</span>
+        <h2 class="g-free-title">Scan a résumé in your browser</h2>
+        <p>Plain Resume Check runs in the tab. Your file never leaves the browser. There is no account and no email.</p>
+        <p><a href="https://plain-resume-check.vercel.app" target="_blank" rel="noopener" class="g-free-btn">Open the free scan →</a></p>
+        <p class="g-free-note">Free to use · PDF or DOCX · nothing is uploaded</p>
+        </div>
+
+        <h2 class="g-h2">How to read the findings</h2>
+        <p>Each finding is graded <strong>will likely hurt</strong> / <strong>may hurt</strong> / <strong>cosmetic</strong>, with the reason next to it. Read the reason, then look at your actual file. If a finding does not match your real experience, trust your experience.</p>
+        <p>"Will likely hurt" is for problems that often stop a parser getting the text or the headings out. "May hurt" is the maybe pile: columns, tables, decorative layout. "Cosmetic" is not a parsing problem.</p>
+        <p>The raw text view is there so you can see the order a machine got. It is not a verdict on whether you are right for a job.</p>
+
+        <h2 class="g-h2">What ATS checkers can't tell you</h2>
+        <p>No tool can promise interviews, callbacks or jobs. Plain Resume Check does not give a score, and it does not know what any particular employer's software will do with your file. It does not judge spelling, grammar, tone, or whether you are a fit. It does not invent keywords, experience or achievements, and it does not optimise them for you.</p>
+        <p>It is a reading tool, not a career service.</p>
+        <p>The product card on the <a href="/#plain-resume-check">Study Hub</a> is the same offer: a free scan, and a $19 one-time unlock if you want the rebuild.</p>
+      </article>
+
+      <section id="unlock" class="g-paid">
+        <h2>If you want a clean rebuild — Plain Resume Check, $19</h2>
+        <p>The $19 one-time unlock adds a clean rebuild of your own résumé as HTML and DOCX, keeping your own wording and your own section names. One payment, no subscription.</p>
+        <p>After checkout, Gumroad emails you a licence key. Paste it into the tool and the export buttons appear. The key is checked against Gumroad once; only the key and product id are sent. Your résumé is not sent anywhere.</p>
+        <p>The rebuild is made from the text already in your file: one column, standard headings, no tables or text boxes. Nothing is added. You can edit it before you export.</p>
+        <div class="g-paid-btns">
+          <a href="https://microventurelabs.gumroad.com/l/eecfv" target="_blank" rel="noopener" class="btn-primary btn-large">Buy on Gumroad — $19 →</a>
+          <a href="https://plain-resume-check.vercel.app" target="_blank" rel="noopener" class="btn-secondary btn-large">Or run the free scan first →</a>
+        </div>
+      </section>
+
+      <section class="g-callout" id="js-prep" style="margin: 28px 0 0;">
+        <p><strong>If you are a JavaScript developer heading into interviews.</strong> After the résumé, the next piece of practice is saying the answers out loud. <a href="/javascript-interview-questions">The JavaScript interview questions that keep coming back</a> is a free guide for that. <a href="https://microventurelabs.gumroad.com/l/rdkik" target="_blank" rel="noopener">JS Interview Prep — 150-Question JavaScript Study Guide</a> ($15) is the longer pack, if you want the full question bank. It is a study aid, not a hiring promise.</p>
+      </section>
+
+      <nav class="g-more">
+        <h2>More guides</h2>
+        <ul>
+          <li><a href="/javascript-interview-questions">The JavaScript interview questions that keep coming back</a></li>
+          <li><a href="/">The Study Hub — all free study tools</a></li>
+          <li><a href="/organic-chemistry-study-guide">How to study organic chemistry in four weeks</a></li>
+        </ul>
+      </nav>
+
+      <p class="g-disclaimer">A reading tool, not a career service. This page and Plain Resume Check do not give a score, do not promise interviews, callbacks or jobs, and do not invent keywords, experience or achievements. The file is read in your browser; the résumé is not uploaded. A licence key, if you buy one, is checked against Gumroad once. Version 1.0 · Written 2026-11-30.</p>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <p>Built by <a href="/">MicroVenture Labs</a> — <a href="https://www.buymeacoffee.com/microventurelabs" target="_blank" rel="noopener">☕ Support our work</a></p>
+        <div class="footer-links">
+          <a href="/">📚 Study Hub</a>
+          <a href="/focus-flow">🧭 Focus &amp; Flow</a>
+          <a href="/nobody-runs">🛡️ NOBODY RUNS</a>
+          <a href="https://www.buymeacoffee.com/microventurelabs" target="_blank" rel="noopener">☕ Buy us a coffee</a>
+        </div>
+      </div>
+      <div class="footer-guides">
+        <strong>Guides:</strong>
+        <a href="/power-outage-food-safety">Food safety in a power outage</a>
+        <a href="/power-outage-elderly-parent">An elderly parent in a blackout</a>
+        <a href="/how-much-water-to-store">How much water to store</a>
+        <a href="/72-hour-blackout-checklist">72-hour blackout checklist</a>
+        <a href="/one-room-blackout-drill">One-room blackout drill</a>
+      </div>
+      <div class="footer-legal">
+        <p class="footer-about">MicroVenture Labs is a micro-venture studio building digital study tools, guides, art and free web apps.</p>
+        <div class="footer-legal-row">
+          <a href="mailto:support@microventurelabs.com">📧 Contact</a>
+          <details>
+            <summary>↩ Refund</summary>
+            <p>NOBODY RUNS: 30 days, no interrogation — refund through the channel you bought it on (the refund link on your Gumroad receipt, or a reply to your receipt email). Other digital products are delivered instantly, so sales are final — but if a file is broken or you can't access it, email us within 14 days and we'll fix or refund it.</p>
+          </details>
+          <details>
+            <summary>🔒 Privacy</summary>
+            <p>We don't sell your data. Payments are processed securely by Stripe or Gumroad.</p>
+          </details>
+          <details>
+            <summary>📄 Terms</summary>
+            <p>NOBODY RUNS is preparedness education only — not medical, legal or tactical advice, and not an accredited qualification. Weapons use, weapons handling and weapons construction are out of scope. Study packs are study aids, not accredited training.</p>
+          </details>
+        </div>
+      </div>
+    </footer>
+      <!-- Vercel Web Analytics (enable in project dashboard) + UTM checkout rewrite -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script src="/utm.js" defer></script>
+  </body>
+</html>

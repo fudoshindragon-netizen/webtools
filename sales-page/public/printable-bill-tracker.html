@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Printable Bill Tracker + How to Budget for the Bills That Aren't Monthly | MicroVenture Labs</title>
+    <meta name="description" content="Track every bill and turn twice-a-year and yearly costs into one monthly set-aside. Free method below; printable pages and a working spreadsheet if you want them." />
+    <meta name="author" content="MicroVenture Labs" />
+    <meta property="og:title" content="Printable Bill Tracker + How to Budget for the Bills That Aren't Monthly" />
+    <meta property="og:description" content="Track every bill and turn twice-a-year and yearly costs into one monthly set-aside. Free method below; printable pages and a working spreadsheet if you want them." />
+    <meta property="og:url" content="https://generationwealthforever.com/printable-bill-tracker" />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://generationwealthforever.com/printable-bill-tracker" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --bg: #0a0a12; --bg-card: #12121e; --bg-alt: #0e0e1a; --border: #1e1e32;
+        --text: #b8b8d0; --text-heading: #e8e8f0; --text-muted: #7c7c9a;
+        --accent: #ff6b9d; --accent-hover: #ff8ab0; --accent-glow: rgba(255,107,157,0.3);
+        --neon-blue: #6bc5ff; --neon-purple: #b06bff; --green: #4ade80;
+        --radius: 12px; --radius-sm: 8px;
+        --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font: 16px/1.6 var(--sans); color: var(--text); background: var(--bg);
+        -webkit-font-smoothing: antialiased; scroll-behavior: smooth;
+      }
+      body { min-height: 100vh; overflow-x: hidden; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { color: var(--accent-hover); }
+      .site-nav { max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+      .site-brand { font-size: 18px; font-weight: 800; color: var(--text-heading) !important; text-decoration: none; letter-spacing: -0.3px; }
+      .site-brand:hover { color: var(--accent) !important; }
+      .site-nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+      .site-nav-link { padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text-muted) !important; border: 1px solid var(--border); text-decoration: none; transition: all 0.2s; }
+      .site-nav-link:hover { border-color: var(--accent); color: var(--text-heading) !important; }
+      .site-nav-link[aria-current="page"] { background: linear-gradient(135deg, var(--accent), var(--neon-purple)); color: #fff !important; border-color: transparent; }
+      .float-support { position: fixed; bottom: 24px; right: 24px; z-index: 998; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--neon-purple)); color: #fff !important; font-size: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(255,107,157,0.4); transition: all 0.3s; text-decoration: none !important; }
+      .float-support:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(255,107,157,0.6); }
+      .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: var(--radius-sm); font-size: 16px; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--neon-purple)); color: #fff !important; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none !important; }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+      .btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: var(--radius-sm); font-size: 16px; font-weight: 600; background: transparent; color: var(--text-heading) !important; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; text-decoration: none !important; }
+      .btn-secondary:hover { border-color: var(--accent); color: var(--accent) !important; }
+      .btn-large { font-size: 18px; padding: 16px 40px; }
+
+      .g-wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 72px; }
+      .g-eyebrow { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(107,197,255,0.12); color: var(--neon-blue); border: 1px solid rgba(107,197,255,0.35); margin-bottom: 16px; }
+      .g-title { font-size: 38px; line-height: 1.14; font-weight: 800; letter-spacing: -1px; color: var(--text-heading); margin-bottom: 14px; }
+      @media (max-width: 600px) { .g-title { font-size: 28px; } }
+      .g-standfirst { font-size: 18px; line-height: 1.65; color: var(--text); margin-bottom: 12px; }
+      .g-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+      .g-hero { padding: 44px 0 8px; }
+      .g-h2 { font-size: 24px; font-weight: 700; color: var(--text-heading); margin: 34px 0 12px; }
+      .g-h3 { font-size: 18px; font-weight: 700; color: var(--text-heading); margin: 24px 0 8px; }
+      .g-body p { margin-bottom: 16px; line-height: 1.75; }
+      .g-body ul, .g-body ol { margin: 0 0 18px 0; padding-left: 22px; }
+      .g-body li { margin-bottom: 9px; line-height: 1.65; }
+      .g-body li strong, .g-body p strong { color: var(--text-heading); }
+      .g-cite { color: var(--text-muted); font-size: 14px; }
+      .g-table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-size: 15px; }
+      .g-table th, .g-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      .g-table th { color: var(--text-heading); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+      .g-callout { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.3); border-radius: var(--radius); padding: 20px 22px; margin: 0 0 22px; }
+      .g-callout p { margin-bottom: 12px; }
+      .g-callout p:last-child { margin-bottom: 0; }
+      .g-callout strong { color: #fbbf24; }
+      .g-free { background: linear-gradient(135deg, rgba(74,222,128,0.12), rgba(107,197,255,0.07)); border: 1px solid rgba(74,222,128,0.45); border-radius: var(--radius); padding: 30px; margin: 36px 0 0; }
+      .g-free-eyebrow { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.45); margin-bottom: 14px; }
+      .g-free-title { font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--text-heading); margin-bottom: 10px; }
+      .g-free p { font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+      .g-free-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: var(--radius-sm); font-size: 17px; font-weight: 800; background: var(--green); color: #06121a !important; border: none; cursor: pointer; transition: all 0.2s; text-decoration: none !important; }
+      .g-free-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(74,222,128,0.35); }
+      .g-free-note { font-size: 13px; color: var(--text-muted); }
+      .g-paid { background: linear-gradient(135deg, rgba(255,107,157,0.10), rgba(107,197,255,0.08)); border: 1px solid rgba(255,107,157,0.35); border-radius: var(--radius); padding: 30px; margin: 20px 0 0; }
+      .g-paid h2 { font-size: 22px; color: var(--text-heading); margin-bottom: 8px; }
+      .g-paid p { font-size: 15px; line-height: 1.65; margin-bottom: 16px; }
+      .g-paid-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+      .g-more { border-top: 1px solid var(--border); margin-top: 40px; padding-top: 24px; }
+      .g-more h2 { font-size: 18px; color: var(--text-heading); margin-bottom: 12px; }
+      .g-more ul { list-style: none; padding: 0; margin: 0; }
+      .g-more li { margin-bottom: 8px; line-height: 1.6; }
+      .g-disclaimer { border-top: 1px solid var(--border); margin-top: 32px; padding-top: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+      footer { border-top: 1px solid var(--border); padding: 32px 20px; }
+      .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-muted); flex-wrap: wrap; gap: 16px; }
+      .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+      .footer-links a { color: var(--text-muted); }
+      .footer-links a:hover { color: var(--text-heading); }
+      .footer-guides { max-width: 1200px; margin: 18px auto 0; font-size: 13px; color: var(--text-muted); display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+      .footer-guides strong { color: var(--text-heading); font-size: 13px; }
+      .footer-guides a { color: var(--text-muted); }
+      .footer-guides a:hover { color: var(--text-heading); }
+      .footer-legal { max-width: 1200px; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+      .footer-about { margin-bottom: 12px; line-height: 1.5; }
+      .footer-legal-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; }
+      .footer-legal-row a { color: var(--text-muted); }
+      .footer-legal-row a:hover { color: var(--text-heading); }
+      .footer-legal-row summary { cursor: pointer; color: var(--text-muted); list-style: none; }
+      .footer-legal-row summary::-webkit-details-marker { display: none; }
+      .footer-legal-row summary:hover { color: var(--text-heading); }
+      .footer-legal-row details p { margin-top: 8px; max-width: 460px; line-height: 1.5; color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <a href="https://www.buymeacoffee.com/microventurelabs" target="_blank" rel="noopener" class="float-support" aria-label="Support us on Buy Me a Coffee">☕</a>
+
+    <nav class="site-nav">
+      <a href="/" class="site-brand">🚀 MicroVenture Labs</a>
+      <div class="site-nav-links">
+        <a href="/" class="site-nav-link">📚 Study Hub</a>
+        <a href="/focus-flow" class="site-nav-link">🧭 Focus &amp; Flow</a>
+        <a href="/nobody-runs" class="site-nav-link">🛡️ NOBODY RUNS</a>
+      </div>
+    </nav>
+
+    <div class="g-wrap">
+      <header class="g-hero">
+        <span class="g-eyebrow">🧾 Guide · Household bills</span>
+        <h1 class="g-title">Printable bill tracker, and how to budget for the bills that aren't monthly</h1>
+        <p class="g-standfirst">The bill that breaks the month is often the one that only comes twice a year. The method is simple: take the annual cost, divide by 12, and set that amount aside each month. The arithmetic is free. Printable pages and a working spreadsheet are there if you want them.</p>
+        <p class="g-meta">Version 1.0 · Written 2026-11-30 · A budgeting worksheet, not financial advice</p>
+      </header>
+
+      <article class="g-body">
+        <div class="g-callout">
+          <p><strong>A budgeting worksheet, not financial advice.</strong> Nothing on this page is financial, tax or legal advice, and nothing here is a recommendation about your money. The figures below are examples from the product listing, labelled as examples. If you need advice about your own situation, talk to a professional who can see it.</p>
+        </div>
+
+        <h2 class="g-h2">Why the month breaks</h2>
+        <p>Rent and the phone bill show up on a schedule you already plan for. Car insurance, a registration, school supplies, a service on the car, often do not. They repeat every year. They are not surprises. They still land in a single month and flatten it.</p>
+        <p>Price those bills per month, so the month you are in has already set the money aside.</p>
+
+        <h2 class="g-h2">The method: annual cost ÷ 12 = monthly set-aside</h2>
+        <p>If a bill comes every six months, twice a year, or once a year, write down the amount, convert it to a yearly total, and divide by 12. That monthly figure is the set-aside. Do this for each irregular bill, then add the monthly ones, and you have what the month actually costs.</p>
+
+        <h3 class="g-h3">A worked example</h3>
+        <p>These figures are an example from the Household Budget &amp; Bill Tracker listing. They are not a typical bill, not an average, and not a recommendation.</p>
+        <div class="g-callout">
+          <p><strong>Example only:</strong> car insurance, $660 every 6 months. That is $1,320 a year, which is $110 a month.</p>
+        </div>
+        <p>The same arithmetic works for a yearly bill (the amount itself is already the annual cost) and for a quarterly one (multiply by four, then divide by 12).</p>
+
+        <h3 class="g-h3">Sinking funds: target, date and monthly figure</h3>
+        <p>A sinking fund is a target you are saving toward, with a date. The monthly figure is what you still need, divided by the months you have.</p>
+        <div class="g-callout">
+          <p><strong>Example only</strong> (also from the same listing): a $900 target, $300 already saved, 12 months out. You still need $600, so that is $50 a month.</p>
+        </div>
+
+        <h2 class="g-h2">What to put on a bill tracker</h2>
+        <p>A useful tracker has at least four lists:</p>
+        <ul>
+          <li><strong>A bill register.</strong> Each bill, the amount, how often it comes back (monthly, quarterly, twice a year, yearly), the annual cost and the monthly set-aside.</li>
+          <li><strong>A bill calendar.</strong> Which bills fall in which month, and which month is the heaviest.</li>
+          <li><strong>A payment log.</strong> What you actually paid and when, so the register does not drift from reality.</li>
+          <li><strong>Irregular expenses.</strong> The ones that are not on a fixed bill, converted the same way to a monthly amount.</li>
+        </ul>
+
+        <h2 class="g-h2">Paper or spreadsheet?</h2>
+        <p>Some people want a page they can write on at the table. Some want the arithmetic to update when a number changes. You can use either.</p>
+        <p>The Household Budget &amp; Bill Tracker prints at 100% on Letter or A4. The .xlsx works in Excel, LibreOffice, Numbers and Google Sheets. No account, and no subscription.</p>
+      </article>
+
+      <section id="tracker" class="g-paid">
+        <h2>Get the tracker — Household Budget &amp; Bill Tracker, $7</h2>
+        <p><strong>Household Budget &amp; Bill Tracker — 12 Printable Pages + Working Spreadsheet</strong> is $7: 12 printable pages plus an 8-sheet spreadsheet with live formulas. No account, no subscription. After payment, Gumroad emails you the download.</p>
+        <p>It adds up what you type and divides annual costs by 12. It does not know your income or your circumstances, it does no investing, and it recommends no product. Amounts only.</p>
+        <div class="g-paid-btns">
+          <a href="https://microventurelabs.gumroad.com/l/rxftfkq" target="_blank" rel="noopener" class="btn-primary btn-large">Buy on Gumroad — $7 →</a>
+          <a href="/investing-calculators" class="btn-secondary btn-large">Free investing calculators →</a>
+        </div>
+        <p style="text-align:center;margin:18px 0 0;">The calculators are free arithmetic on numbers you type, and they are also not financial advice. A natural next step after you have a monthly set-aside is to see what compound growth does with a number you choose yourself. Nothing on either page tells you what to buy.</p>
+        <p style="text-align:center;margin:18px 0 0;">If you are behind on bills, a nonprofit credit counselor is free in most places and is the right next call. A tracker records the problem. It does not solve it.</p>
+      </section>
+
+      <nav class="g-more">
+        <h2>More guides</h2>
+        <ul>
+          <li><a href="/investing-calculators">Free investing calculators — arithmetic only, not advice</a></li>
+          <li><a href="/">The Study Hub</a></li>
+        </ul>
+      </nav>
+
+      <p class="g-disclaimer">A budgeting worksheet, not financial advice. Nothing on this page is financial, tax or legal advice, and nothing here is a recommendation, a forecast or a savings outcome. Worked figures are examples from the live product listing, labelled as examples. Version 1.0 · Written 2026-11-30.</p>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <p>Built by <a href="/">MicroVenture Labs</a> — <a href="https://www.buymeacoffee.com/microventurelabs" target="_blank" rel="noopener">☕ Support our work</a></p>
+        <div class="footer-links">
+          <a href="/">📚 Study Hub</a>
+          <a href="/focus-flow">🧭 Focus &amp; Flow</a>
+          <a href="/nobody-runs">🛡️ NOBODY RUNS</a>
+          <a href="https://www.buymeacoffee.com/microventurelabs" target="_blank" rel="noopener">☕ Buy us a coffee</a>
+        </div>
+      </div>
+      <div class="footer-guides">
+        <strong>Guides:</strong>
+        <a href="/power-outage-food-safety">Food safety in a power outage</a>
+        <a href="/power-outage-elderly-parent">An elderly parent in a blackout</a>
+        <a href="/how-much-water-to-store">How much water to store</a>
+        <a href="/72-hour-blackout-checklist">72-hour blackout checklist</a>
+        <a href="/one-room-blackout-drill">One-room blackout drill</a>
+      </div>
+      <div class="footer-legal">
+        <p class="footer-about">MicroVenture Labs is a micro-venture studio building digital study tools, guides, art and free web apps.</p>
+        <div class="footer-legal-row">
+          <a href="mailto:support@microventurelabs.com">📧 Contact</a>
+          <details>
+            <summary>↩ Refund</summary>
+            <p>NOBODY RUNS: 30 days, no interrogation — refund through the channel you bought it on (the refund link on your Gumroad receipt, or a reply to your receipt email). Other digital products are delivered instantly, so sales are final — but if a file is broken or you can't access it, email us within 14 days and we'll fix or refund it.</p>
+          </details>
+          <details>
+            <summary>🔒 Privacy</summary>
+            <p>We don't sell your data. Payments are processed securely by Stripe or Gumroad.</p>
+          </details>
+          <details>
+            <summary>📄 Terms</summary>
+            <p>NOBODY RUNS is preparedness education only — not medical, legal or tactical advice, and not an accredited qualification. Weapons use, weapons handling and weapons construction are out of scope. Study packs are study aids, not accredited training.</p>
+          </details>
+        </div>
+      </div>
+    </footer>
+      <!-- Vercel Web Analytics (enable in project dashboard) + UTM checkout rewrite -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script src="/utm.js" defer></script>
+  </body>
+</html>
