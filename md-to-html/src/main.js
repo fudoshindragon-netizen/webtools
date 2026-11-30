@@ -1,5 +1,18 @@
 import './style.css';
 import { marked } from 'marked';
+import { createLicense } from './lib/license.js';
+import { createZip } from './lib/zip.js';
+import {
+  BUILTIN_THEMES,
+  buildDocument,
+  titleFromMarkdown,
+  htmlFileName,
+  loadSavedThemes,
+  saveTheme,
+  deleteTheme,
+  sanitizeCss,
+} from './lib/themes.js';
+import { PRO_PRODUCT_ID, PRO_PURCHASE_URL, PRO_STORAGE_KEY, TOOL_NAME } from './config.js';
 
 // Configure marked
 marked.setOptions({
@@ -108,42 +121,9 @@ downloadBtn.addEventListener('click', () => {
     return;
   }
 
-  const fullDoc = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Converted from Markdown</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.7;
-      color: #1a1a2e;
-    }
-    h1, h2, h3 { color: #0f0f23; }
-    code { background: #f0f0f5; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
-    pre { background: #f0f0f5; padding: 16px; border-radius: 8px; overflow-x: auto; }
-    blockquote { border-left: 3px solid #6366f1; margin-left: 0; padding-left: 16px; color: #555; }
-    img { max-width: 100%; }
-  </style>
-</head>
-<body>
-${html}
-</body>
-</html>`;
+  const fullDoc = buildDocument(html);
 
-  const blob = new Blob([fullDoc], { type: 'text/html' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'converted.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadBlob(new Blob([fullDoc], { type: 'text/html' }), 'converted.html');
 
   showToast('⬇️ File downloaded as converted.html');
 });
@@ -241,6 +221,183 @@ document.addEventListener('keydown', (e) => {
     mdInput.focus();
   }
 });
+
+
+// ── File download helper ──
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ══════════════════════ PRO ══════════════════════
+const license = createLicense({ productId: PRO_PRODUCT_ID, storageKey: PRO_STORAGE_KEY, toolName: TOOL_NAME });
+
+const proStatus = document.getElementById('pro-status');
+const proLocked = document.getElementById('pro-locked');
+const proTools = document.getElementById('pro-tools');
+const proSaleNote = document.getElementById('pro-sale-note');
+const proKey = document.getElementById('pro-key');
+const proUnlockBtn = document.getElementById('pro-unlock-btn');
+const proBuyLink = document.getElementById('pro-buy-link');
+const proMsg = document.getElementById('pro-msg');
+const themeSelect = document.getElementById('theme-select');
+const customCss = document.getElementById('custom-css');
+const themeName = document.getElementById('theme-name');
+
+function requirePro() {
+  if (license.isUnlocked()) return true;
+  showToast('🔒 That is a Pro feature. Pro is locked on this browser.');
+  refreshProUi();
+  return false;
+}
+
+function populateThemes() {
+  const current = themeSelect.value;
+  themeSelect.innerHTML = '';
+  const add = (value, label) => {
+    const o = document.createElement('option');
+    o.value = value;
+    o.textContent = label;
+    themeSelect.appendChild(o);
+  };
+  for (const [id, t] of Object.entries(BUILTIN_THEMES)) add(`builtin:${id}`, t.name);
+  add('custom', 'Custom CSS (below)');
+  for (const t of loadSavedThemes()) add(`saved:${t.name}`, `Saved: ${t.name}`);
+  if ([...themeSelect.options].some((o) => o.value === current)) themeSelect.value = current;
+}
+
+function selectedCss() {
+  const v = themeSelect.value || 'builtin:clean';
+  if (v === 'custom') return sanitizeCss(customCss.value) || BUILTIN_THEMES.clean.css;
+  if (v.startsWith('saved:')) {
+    const t = loadSavedThemes().find((x) => x.name === v.slice(6));
+    return t ? t.css : BUILTIN_THEMES.clean.css;
+  }
+  const t = BUILTIN_THEMES[v.slice(8)];
+  return t ? t.css : BUILTIN_THEMES.clean.css;
+}
+
+function refreshProUi() {
+  const unlocked = license.isUnlocked();
+  proStatus.textContent = unlocked ? 'Unlocked' : license.configured ? 'Locked' : 'Not on sale yet';
+  proStatus.className = `pro-status ${unlocked ? 'pro-status-on' : 'pro-status-locked'}`;
+  proLocked.classList.toggle('hidden', unlocked);
+  proTools.classList.toggle('hidden', !unlocked);
+  proSaleNote.textContent = license.configured
+    ? 'Already bought Pro? Paste the license key from your Gumroad receipt.'
+    : 'Pro is built but not on sale yet. There is nothing to buy and no key can unlock it today.';
+  if (license.configured && PRO_PURCHASE_URL) {
+    proBuyLink.href = PRO_PURCHASE_URL;
+    proBuyLink.classList.remove('hidden');
+  } else {
+    proBuyLink.classList.add('hidden');
+  }
+  if (unlocked) populateThemes();
+}
+
+proUnlockBtn.addEventListener('click', async () => {
+  proUnlockBtn.disabled = true;
+  proMsg.textContent = 'Checking…';
+  const result = await license.verify(proKey.value);
+  proMsg.textContent = result.message;
+  proMsg.dataset.status = result.status;
+  proUnlockBtn.disabled = false;
+  if (result.status === 'valid') proKey.value = '';
+  refreshProUi();
+});
+
+document.getElementById('pro-forget-btn').addEventListener('click', () => {
+  license.clear();
+  proMsg.textContent = 'License key removed from this browser. Pro is locked.';
+  refreshProUi();
+});
+
+document.getElementById('pro-download-btn').addEventListener('click', () => {
+  if (!requirePro()) return;
+  const html = htmlOutput.innerHTML;
+  if (!html) return showToast('Nothing to download — write some Markdown first!');
+  const doc = buildDocument(html, { title: titleFromMarkdown(mdInput.value), css: selectedCss() });
+  downloadBlob(new Blob([doc], { type: 'text/html' }), 'converted.html');
+  showToast('⬇️ Themed file downloaded as converted.html');
+});
+
+document.getElementById('pro-print-btn').addEventListener('click', () => {
+  if (!requirePro()) return;
+  const html = htmlOutput.innerHTML;
+  if (!html) return showToast('Nothing to print — write some Markdown first!');
+  const doc = buildDocument(html, { title: titleFromMarkdown(mdInput.value), css: selectedCss(), print: true });
+  const frame = document.createElement('iframe');
+  frame.setAttribute('aria-hidden', 'true');
+  frame.setAttribute('sandbox', 'allow-modals allow-same-origin');
+  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(frame);
+  frame.srcdoc = doc;
+  frame.onload = () => {
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    } finally {
+      setTimeout(() => frame.remove(), 60000);
+    }
+  };
+  showToast('🖨️ Print dialog opened — choose “Save as PDF” to get a PDF.');
+});
+
+document.getElementById('save-theme-btn').addEventListener('click', () => {
+  if (!requirePro()) return;
+  try {
+    saveTheme(themeName.value, customCss.value);
+    populateThemes();
+    themeSelect.value = `saved:${themeName.value.trim().slice(0, 40)}`;
+    showToast('💾 Theme saved in this browser');
+  } catch (e) {
+    showToast(`⚠️ ${e.message}`);
+  }
+});
+
+document.getElementById('delete-theme-btn').addEventListener('click', () => {
+  if (!requirePro()) return;
+  const v = themeSelect.value;
+  if (!v.startsWith('saved:')) return showToast('Pick a saved theme in the Theme menu first.');
+  deleteTheme(v.slice(6));
+  populateThemes();
+  showToast('Theme deleted');
+});
+
+themeSelect.addEventListener('change', () => {
+  if (themeSelect.value.startsWith('saved:')) {
+    const t = loadSavedThemes().find((x) => x.name === themeSelect.value.slice(6));
+    if (t) {
+      customCss.value = t.css;
+      themeName.value = t.name;
+    }
+  }
+});
+
+document.getElementById('batch-btn').addEventListener('click', async () => {
+  if (!requirePro()) return;
+  const files = [...(document.getElementById('batch-input').files || [])];
+  if (!files.length) return showToast('Pick one or more .md files first.');
+  if (files.length > 200) return showToast('Up to 200 files per batch, please.');
+  const css = selectedCss();
+  const used = new Set();
+  const out = [];
+  for (const f of files) {
+    const md = await f.text();
+    const body = marked.parse(md);
+    out.push({ name: htmlFileName(f.name, used), content: buildDocument(body, { title: titleFromMarkdown(md, f.name), css }) });
+  }
+  downloadBlob(new Blob([createZip(out)], { type: 'application/zip' }), 'markdown-to-html-batch.zip');
+  showToast(`📦 ${out.length} file${out.length === 1 ? '' : 's'} converted into markdown-to-html-batch.zip`);
+});
+
+refreshProUi();
 
 // ── Init ──
 handleInput();

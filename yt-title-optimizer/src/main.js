@@ -1,4 +1,7 @@
 import './style.css';
+import { createLicense } from './lib/license.js';
+import { generateProTitles, thumbnailTips, buildCsv } from './lib/pro.js';
+import { PRO_PRODUCT_ID, PRO_PURCHASE_URL, PRO_STORAGE_KEY, TOOL_NAME } from './config.js';
 
 // ──────────────────────── TITLE TEMPLATES ────────────────────────
 const TITLE_TEMPLATES = [
@@ -397,6 +400,140 @@ copyHashtagsBtn.addEventListener('click', () => {
     showToast('No hashtags to copy');
   }
 });
+
+
+// ══════════════════════ PRO ══════════════════════
+const license = createLicense({ productId: PRO_PRODUCT_ID, storageKey: PRO_STORAGE_KEY, toolName: TOOL_NAME });
+
+const proStatus = document.getElementById('pro-status');
+const proLocked = document.getElementById('pro-locked');
+const proTools = document.getElementById('pro-tools');
+const proSaleNote = document.getElementById('pro-sale-note');
+const proKey = document.getElementById('pro-key');
+const proUnlockBtn = document.getElementById('pro-unlock-btn');
+const proBuyLink = document.getElementById('pro-buy-link');
+const proMsg = document.getElementById('pro-msg');
+const proOutput = document.getElementById('pro-output');
+const proTitles = document.getElementById('pro-titles');
+const proPalette = document.getElementById('pro-palette');
+const proTips = document.getElementById('pro-tips');
+const proNiche = document.getElementById('pro-niche');
+let proLast = null;
+
+function requirePro() {
+  if (license.isUnlocked()) return true;
+  showToast('🔒 That is a Pro feature. Pro is locked on this browser.');
+  refreshProUi();
+  return false;
+}
+
+function refreshProUi() {
+  const unlocked = license.isUnlocked();
+  proStatus.textContent = unlocked ? 'Unlocked' : license.configured ? 'Locked' : 'Not on sale yet';
+  proStatus.className = `pro-status ${unlocked ? 'pro-status-on' : 'pro-status-locked'}`;
+  proLocked.classList.toggle('hidden', unlocked);
+  proTools.classList.toggle('hidden', !unlocked);
+  if (!unlocked) {
+    proOutput.classList.add('hidden');
+    proTitles.innerHTML = '';
+    proLast = null;
+  }
+  proSaleNote.textContent = license.configured
+    ? 'Already bought Pro? Paste the license key from your Gumroad receipt.'
+    : 'Pro is built but not on sale yet. There is nothing to buy and no key can unlock it today.';
+  if (license.configured && PRO_PURCHASE_URL) {
+    proBuyLink.href = PRO_PURCHASE_URL;
+    proBuyLink.classList.remove('hidden');
+  } else {
+    proBuyLink.classList.add('hidden');
+  }
+}
+
+function proGenerate() {
+  if (!requirePro()) return null;
+  const raw = normalizeTopic(topicInput.value);
+  if (!raw) {
+    showToast('⚠️ Please enter a topic first!');
+    topicInput.focus();
+    return null;
+  }
+  const topic = cap(raw);
+  const niche = detectNiche(raw);
+  const titles = generateProTitles(topic);
+  const tips = thumbnailTips(niche.name);
+  proLast = { topic, titles, hashtags: niche.tags, tips };
+
+  proTitles.innerHTML = '';
+  for (const t of titles) {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="title-text">${escapeHtml(t.title)}</span> <span class="pro-len ${t.fitsSearch ? '' : 'pro-len-long'}">${t.length} chars${t.fitsSearch ? '' : ' · may be cut off'}</span>`;
+    li.addEventListener('click', () => copyToClipboard(t.title, 'Title copied!'));
+    proTitles.appendChild(li);
+  }
+  proNiche.textContent = `(${tips.niche})`;
+  proPalette.innerHTML = '';
+  for (const hex of tips.palette) {
+    const sw = document.createElement('span');
+    sw.className = 'pro-swatch';
+    sw.style.background = hex;
+    sw.title = `Copy ${hex}`;
+    sw.textContent = hex;
+    sw.addEventListener('click', () => copyToClipboard(hex, `${hex} copied!`));
+    proPalette.appendChild(sw);
+  }
+  proTips.innerHTML = '';
+  for (const tip of tips.tips) {
+    const li = document.createElement('li');
+    li.textContent = tip;
+    proTips.appendChild(li);
+  }
+  proOutput.classList.remove('hidden');
+  return proLast;
+}
+
+document.getElementById('pro-generate-btn').addEventListener('click', proGenerate);
+
+document.getElementById('pro-csv-btn').addEventListener('click', () => {
+  if (!requirePro()) return;
+  const data = proLast && proLast.topic === cap(normalizeTopic(topicInput.value)) ? proLast : proGenerate();
+  if (!data) return;
+  const csv = buildCsv(data.topic, data.titles, data.hashtags);
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `youtube-titles-${data.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'topic'}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('⬇️ CSV downloaded');
+});
+
+document.getElementById('pro-copy-btn').addEventListener('click', () => {
+  if (!requirePro()) return;
+  const data = proLast || proGenerate();
+  if (data) copyToClipboard(data.titles.map((t) => t.title).join('\n'), '📋 50 titles copied!');
+});
+
+proUnlockBtn.addEventListener('click', async () => {
+  proUnlockBtn.disabled = true;
+  proMsg.textContent = 'Checking…';
+  const result = await license.verify(proKey.value);
+  proMsg.textContent = result.message;
+  proMsg.dataset.status = result.status;
+  proUnlockBtn.disabled = false;
+  if (result.status === 'valid') proKey.value = '';
+  refreshProUi();
+});
+
+document.getElementById('pro-forget-btn').addEventListener('click', () => {
+  license.clear();
+  proMsg.textContent = 'License key removed from this browser. Pro is locked.';
+  refreshProUi();
+});
+
+refreshProUi();
 
 // ──────────────────────── INIT ────────────────────────
 

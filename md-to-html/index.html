@@ -64,12 +64,60 @@
         </div>
       </main>
 
+      <section id="pro-panel" class="pro-panel" aria-labelledby="pro-heading">
+        <div class="pro-panel-head">
+          <h2 id="pro-heading">⭐ Markdown to HTML Pro</h2>
+          <span id="pro-status" class="pro-status pro-status-locked">Locked</span>
+        </div>
+        <ul class="pro-list">
+          <li><strong>Export themes + custom CSS</strong> — Book serif, Dark and Newsletter themes, or paste your own CSS and save it as a named theme in this browser.</li>
+          <li><strong>Batch convert</strong> — pick several <code>.md</code> files and get one ZIP of styled <code>.html</code> files.</li>
+          <li><strong>Print-ready / Save as PDF</strong> — a clean print layout opened in your browser's print dialog, where you can choose “Save as PDF”.</li>
+        </ul>
+        <p class="pro-note">Everything runs in your browser. Your Markdown is never uploaded. Not included: an API. The free converter (live preview, copy, HTML download) stays free.</p>
+
+        <div id="pro-locked" class="pro-locked">
+          <p id="pro-sale-note" class="pro-sale-note"></p>
+          <div class="pro-unlock-row">
+            <label for="pro-key" class="visually-hidden">License key</label>
+            <input id="pro-key" type="text" autocomplete="off" spellcheck="false" placeholder="Gumroad license key" />
+            <button id="pro-unlock-btn" class="btn btn-small">Unlock</button>
+            <a id="pro-buy-link" class="btn btn-small btn-pro hidden" target="_blank" rel="noopener" href="#">Get Pro</a>
+          </div>
+          <p id="pro-msg" class="pro-msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="pro-tools" class="pro-tools hidden">
+          <div class="pro-row">
+            <label for="theme-select">Theme</label>
+            <select id="theme-select"></select>
+            <button id="pro-download-btn" class="btn btn-small">⬇️ Download with theme</button>
+            <button id="pro-print-btn" class="btn btn-small">🖨️ Print / Save as PDF</button>
+          </div>
+          <details class="pro-custom">
+            <summary>Custom CSS and saved themes</summary>
+            <textarea id="custom-css" rows="6" spellcheck="false" placeholder="body { font-family: Georgia, serif; max-width: 700px; margin: 40px auto; }"></textarea>
+            <div class="pro-row">
+              <input id="theme-name" type="text" maxlength="40" placeholder="Theme name" />
+              <button id="save-theme-btn" class="btn btn-small">💾 Save theme</button>
+              <button id="delete-theme-btn" class="btn btn-small btn-secondary">Delete selected saved theme</button>
+            </div>
+          </details>
+          <div class="pro-row">
+            <label for="batch-input">Batch convert</label>
+            <input id="batch-input" type="file" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain" multiple />
+            <button id="batch-btn" class="btn btn-small">📦 Convert to ZIP</button>
+          </div>
+          <p class="pro-row"><button id="pro-forget-btn" class="btn btn-small btn-secondary">Remove license key from this browser</button></p>
+        </div>
+      </section>
+
       <aside id="support-upsell" class="pro-upsell">
         <div class="pro-content">
           <span class="pro-star">☕</span>
           <div>
             <strong>This tool is free.</strong> Like it? Buy me a coffee — or grab the 90-Day Quote Journal.
-            <span class="pro-features">No paid upgrade for this converter. Live preview, copy, and HTML download are all included.</span>
+            <span class="pro-features">The free converter stays free: live preview, copy, and HTML download are all included.</span>
           </div>
           <a href="https://www.buymeacoffee.com/microventurelabs" target="_blank" rel="noopener" class="btn btn-pro">Buy me a coffee</a>
           <a href="https://microventurelabs.gumroad.com/l/oxckfw" target="_blank" rel="noopener" class="btn btn-secondary">90-Day Quote Journal — $7</a>
